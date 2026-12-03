@@ -5,7 +5,6 @@ import type { Task } from "./[taskId]/page";
 import NotFound from "./not-found";
 import Link from "next/link";
 
-
 type AllTaskType = Task & {
     createdAt: string | Date;
 };
@@ -69,15 +68,35 @@ function AllTask() {
         <div>
             {allTask.map((tasks) => {
                 return (
-                    <section key={tasks.id}>
-                        <h2 className="text-2xl text-amber-300">Title: {tasks.title}</h2>
-                        <p>Description: {tasks.description ?? "No Description"}</p>
-                        <p>Completed: {tasks.completed ? "completed" : "pending"}</p>
-                        <h2>Date Created: {new Date(tasks.createdAt).toDateString()}</h2>
-                        <br></br>
-                    </section>
+                    <>
+                        <section key={tasks.id}>
+                            <Link
+                                className="text-2xl text-amber-300"
+                                href={`/tasks/${tasks.id}`}
+                            >
+                                <h2>Title: {tasks.title}</h2>
+                            </Link>
+
+                            <p>
+                                Description:{" "}
+                                {tasks.description ?? "No Description"}
+                            </p>
+                            <p>
+                                Completed:{" "}
+                                {tasks.completed ? "completed" : "pending"}
+                            </p>
+                            <h2>
+                                Date Created:{" "}
+                                {new Date(tasks.createdAt).toDateString()}
+                            </h2>
+                            <br></br>
+                        </section>
+                    </>
                 );
             })}
+            <Link href="/" className="text-blue-700 text-2xl">
+                Return Back Home
+            </Link>
         </div>
     );
 }
