@@ -1,56 +1,92 @@
+"use client";
+
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getTaskById } from "@/lib/tasks-service";
+import { Suspense, use, useEffect, useState } from "react";
+import NotFound from "./not-found";
+// import NotFound from "./not-found";
 
-// type taskId = {
-// params: Promise<{taskId: string}>
-// };
+export type Task = {
+    id: number;
+    title: string;
+    description: string | null;
+    completed: boolean;
+};
 
-// export async function fetchTaskById(getTaskById: taskId) {
-//   return (
-//     <h2>Just testing</h2>
-//   )
-// }
-//
+function TaskDetailPage({ params }: { params: Promise<{ taskId: string }> }) {
+    const { taskId } = use(params);
 
-// export async function fetchTaskById({
-//   params,
-// }: {
-//   params: Promise<{ taskId: string }>;
-// }) {
-//   const { taskId } = await params;
+    const [task, setTask] = useState<Task | null>(null);
+    const [status, setStatus] = useState<
+        "loading" | "error" | "not_found" | "found"
+    >("loading");
 
-//   const task = await getTaskById(taskId);
+    useEffect(() => {
+        async function loadTask() {
+            setStatus("loading");
+            try {
+                const res = await fetch(`/api/tasks/${taskId}`);
 
-//   if (!task ) {
-//     notFound();
-//   }
+                if (res.status === 404) {
+                    setTask(null);
+                    setStatus("not_found");
+                    return;
+                }
+                if (!res.ok) {
+                    setStatus("error");
+                    return;
+                }
 
-//   if (!task) {
-//     throw new Error(`Failed to get task with ${taskId}`);
-//   }
+                const data: Task = await res.json();
+                setTask(data);
+                setStatus("found");
+            } catch (err) {
+                setStatus("error");
+                console.error(err);
+            }
+        }
+        loadTask();
+    }, [taskId]);
 
-//   return task;
-// }
+    if (status === "loading") {
+        return <p>Loading...</p>;
+    }
 
-export default async function fetchTaskById({
-  params,
+    if (status === "not_found" || !task) {
+        return (
+            <div>
+                {/*<p>Task not found</p>*/}
+                <NotFound />
+                {/*<Link href="/tasks">Return Back to Task</Link>*/}
+            </div>
+        );
+    }
+
+    if (status === "error") {
+        return (
+            <div>
+                <p>Something went wrong while loading the task.</p>
+                <Link href="/tasks">Return Back to Task</Link>
+            </div>
+        );
+    }
+
+    return (
+        <div>
+            <h2>{task.title}</h2>
+            <h2>{task.description ?? "No Description"}</h2>
+            <Link href="/tasks">Return Back to Task</Link>
+        </div>
+    );
+}
+
+export default function TaskPage({
+    params,
 }: {
-  params: Promise<{ taskId: string }>;
+    params: Promise<{ taskId: string }>;
 }) {
-  const { taskId } = await params;
-
-  const task = await getTaskById(taskId);
-
-  if (!task) {
-    notFound();
-  }
-
-  return (
-    <div>
-      <h2>{task.title}</h2>
-      <h2>{task.description ?? "No Description"}</h2>
-      <Link href="/tasks">Return Back to Task</Link>
-    </div>
-  );
+    return (
+        <Suspense fallback={<p>Loading...</p>}>
+            <TaskDetailPage params={params} />
+        </Suspense>
+    );
 }
