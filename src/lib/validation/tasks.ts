@@ -1,7 +1,6 @@
 import { taskTable } from "@/db/schema";
 import { createSelectSchema } from "drizzle-orm/valibot";
 import { createInsertSchema } from "drizzle-orm/zod";
-import { rfc5322Email } from "node_modules/zod/v4/core/regexes";
 import z from "zod/v4";
 
 // A different method of writing validation
@@ -38,5 +37,6 @@ export const updateTaskSchema = insertTaskSchema.partial().extend({
 
 export type InsertTaskInputType = z.infer<typeof insertTaskSchema>;
 export type UpdateTaskInputType = z.infer<typeof updateTaskSchema>;
+
 
 

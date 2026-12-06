@@ -27,6 +27,7 @@ export async function validateAndCreateTask(rawInput: unknown) {
         .values({
             title: data.title,
             description: data.description || null,
+            completed: data.completed
         })
         .returning();
 
