@@ -3,6 +3,7 @@ import { FetchTaskByIdProps } from "@/types/service";
 import { notFound } from "next/navigation";
 import UpdateTask from "./update";
 import { Suspense } from "react";
+import Loading from "../../loading";
 
 export async function Update({ params }: FetchTaskByIdProps) {
     const { taskId } = await params;
@@ -23,7 +24,7 @@ export default function Page({
     params: Promise<{ taskId: string }>;
 }) {
     return (
-        <Suspense fallback={<p>Loading...</p>}>
+         <Suspense fallback={<Loading/>}>
             <Update params={params} />
         </Suspense>
     );

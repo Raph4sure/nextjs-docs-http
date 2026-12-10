@@ -77,6 +77,8 @@ export async function validateAndUpdateTask(rawInput: unknown) {
         };
     }
 
+    // await new Promise((r) => setTimeout(r, 5000));
+
     return {
         ok: true as const,
         task: updating,
@@ -106,6 +108,8 @@ export async function getTasks(rawFilter?: unknown) {
             .where(eq(taskTable.completed, false))
             .orderBy(desc(taskTable.createdAt));
     }
+    // await new Promise((r) => setTimeout(r, 5000))
+
     return db.select().from(taskTable).orderBy(desc(taskTable.createdAt));
 }
 
@@ -124,6 +128,8 @@ export async function getTaskById(rawId: unknown) {
         .where(eq(taskTable.id, parsedId.data))
         .limit(1);
 
+    // await new Promise((r) => setTimeout(r, 5000));
+    
     return task ?? null;
 }
 

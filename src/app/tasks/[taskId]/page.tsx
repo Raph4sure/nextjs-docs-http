@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, use, useEffect, useState } from "react";
 import NotFound from "./not-found";
-// import NotFound from "./not-found";
+import Loading from "../loading";
 
 export type Task = {
     id: number;
@@ -88,7 +88,7 @@ export default function TaskPage({
     params: Promise<{ taskId: string }>;
 }) {
     return (
-        <Suspense fallback={<p>Loading...</p>}>
+        <Suspense fallback={<Loading/>}>
             <TaskDetailPage params={params} />
         </Suspense>
     );

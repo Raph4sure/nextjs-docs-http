@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import type { Task } from "./[taskId]/page";
 import NotFound from "./not-found";
 import Link from "next/link";
+import Loading from "./loading";
 
 type AllTaskType = Task & {
     createdAt: string | Date;
@@ -64,6 +65,7 @@ function AllTask() {
         );
     }
 
+    
     return (
         <div>
             {allTask.map((tasks) => {
@@ -101,7 +103,7 @@ function AllTask() {
 
 export default function GetAllTask() {
     return (
-        <Suspense fallback={<p>loading...</p>}>
+       <Suspense fallback={<Loading/>}>
             <AllTask />
         </Suspense>
     );
