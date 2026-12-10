@@ -1,14 +1,10 @@
 "use client";
 
+import { dataType } from "@/types/service";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-type dataType = {
-    task: { id: string | number };
-    message?: string;
-    error?: string;
-    errors?: Record<string, string[]>;
-};
+
 
 type initialTaskType = {
     title: string;

@@ -76,6 +76,7 @@ function TaskDetailPage({ params }: { params: Promise<{ taskId: string }> }) {
             <h2>Description: {task.description ?? "No Description"}</h2>
             <h2>Completion Status: {task.completed ? "completed" : "pending"}</h2>
             <Link href={`/tasks/${task.id}/edit`}>Edit Task</Link>
+            <Link href={`/tasks/${task.id}/delete`}>Delete Task</Link>
             <Link href="/tasks">Return Back to all Task</Link>
         </div>
     );
