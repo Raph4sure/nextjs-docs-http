@@ -1,4 +1,4 @@
-import { getTasks } from "@/lib/tasks-service";
+import { getTasks, validateAndUpdateTask } from "@/lib/tasks-service";
 import { NextResponse, NextRequest } from "next/server";
 import { validateAndCreateTask } from "@/lib/tasks-service";
 
@@ -15,9 +15,6 @@ export async function GET() {
         );
     }
 }
-
-
-
 
 export async function POST(request: NextRequest) {
     try {
@@ -53,3 +50,5 @@ export async function POST(request: NextRequest) {
         );
     }
 }
+
+

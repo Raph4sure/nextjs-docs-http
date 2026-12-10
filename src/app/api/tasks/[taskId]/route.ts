@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getTaskById } from "@/lib/tasks-service";
+import { getTaskById, validateAndUpdateTask } from "@/lib/tasks-service";
 
 export async function GET(
   _request: NextRequest,
@@ -22,4 +22,51 @@ export async function GET(
       { status: 500 },
     );
   }
+}
+
+
+export async function PATCH(
+    request: NextRequest,
+    { params }: { params: Promise<{ taskId: string }> }
+) {
+    try {
+        const { taskId } = await params;
+
+        const updateTask = await request.json();
+
+        const result = await validateAndUpdateTask({
+            ...updateTask,
+            id: updateTask.id ?? taskId,
+        });
+
+        if (!result.ok) {
+            return NextResponse.json(
+                {
+                    message: "Updating failed",
+                    errors: result.errors,
+                },
+                {
+                    status: 404,
+                }
+            );
+        }
+
+        return NextResponse.json(
+            {
+                ok: true,
+                task: result.task,
+            },
+            {
+                status: 200,
+            }
+        );
+    } catch (error) {
+        console.error("Error updating task", error);
+        return NextResponse.json(
+            {
+                message: "Internal server error",
+            },
+            { status: 500 }
+        );
+    }
 }

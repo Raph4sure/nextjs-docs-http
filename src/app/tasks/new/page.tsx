@@ -31,7 +31,7 @@ export default function CreateTask() {
             const res = await fetch("/api/tasks", {
                 method: "POST",
                 headers: {
-                    "content-Type": "application/json",
+                    "Content-Type": "application/json",
                 },
                 body: JSON.stringify({ title, description, completed }),
             });
